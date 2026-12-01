@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Vendas CDT Campo Grande | Novembro 2026</title>
+<style>
+:root{--g1:#007A5A;--g2:#00A078;--g3:#E6F9F3;--gold:#C8972B;--red:#C0392B;--ink:#1d2b27;--mut:#5f6f6a;--line:#e3ebe8;--bg:#f4f8f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+/* HERO */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#00c48f55,transparent),linear-gradient(135deg,#004d39,#007A5A 55%,#00A078);color:#fff;padding:26px 0 70px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.03) 40px 80px);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.brand{font-weight:700;letter-spacing:.5px;font-size:15px;opacity:.95}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:13px}
+.upd{font-size:13px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:20px;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#7CFFCB;box-shadow:0 0 0 0 #7CFFCB;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(124,255,203,.8)}100%{box-shadow:0 0 0 10px rgba(124,255,203,0)}}
+.headline{position:relative;z-index:1;margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.kicker{text-transform:uppercase;font-size:12px;letter-spacing:2px;opacity:.85}
+.big{font-size:84px;font-weight:800;line-height:1;margin:6px 0 4px;letter-spacing:-2px}
+.big span{font-size:30px;font-weight:600;opacity:.75;letter-spacing:0}
+.badge-win{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;font-weight:800;padding:8px 16px;border-radius:30px;font-size:15px;letter-spacing:.5px;animation:glow 1.4s ease-in-out infinite;margin-top:10px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,151,43,.7);transform:scale(1)}50%{box-shadow:0 0 24px 6px rgba(255,214,120,.55);transform:scale(1.04)}}
+.bar{height:14px;background:rgba(255,255,255,.18);border-radius:10px;margin-top:16px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe39a,var(--gold));border-radius:10px;transition:width 2s cubic-bezier(.2,.8,.2,1)}
+.bar .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.barlbl{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:6px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ring{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 10px;text-align:center;backdrop-filter:blur(4px)}
+.ring svg{width:92px;height:92px}
+.ring .t{font-size:13px;opacity:.9;margin-top:4px}
+.ring .n{font-size:20px;font-weight:800}
+.ring .ok{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;background:#fff;color:var(--g1);padding:2px 10px;border-radius:10px;animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:-44px;position:relative;z-index:2}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 20px rgba(0,60,40,.08);border-top:4px solid var(--g2)}
+.kpi b{display:block;font-size:26px}
+.kpi small{color:var(--mut);font-size:13px}
+.kpi.gold{border-top-color:var(--gold)}
+.kpi.red{border-top-color:var(--red)}
+/* sections */
+section{margin-top:30px}
+h2{font-size:22px;color:var(--g1);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+h2:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--g2)}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(0,60,40,.06);padding:18px}
+/* seller picker */
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.sel{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;position:relative;transition:.25s;overflow:hidden}
+.sel:hover{transform:translateY(-4px);border-color:var(--g2);box-shadow:0 10px 24px rgba(0,122,90,.18)}
+.sel .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.sel .nm{font-weight:800;font-size:17px;margin-top:8px}
+.sel .vv{font-size:13px;color:var(--mut)}
+.sel .tap{position:absolute;right:12px;top:14px;font-size:11px;font-weight:700;color:var(--g1);background:var(--g3);padding:3px 9px;border-radius:10px;animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+.sel.star{border-color:var(--gold)}
+.sel.star .av{background:linear-gradient(135deg,#b07c14,var(--gold));animation:glow 1.6s infinite}
+.mini{height:6px;background:var(--line);border-radius:4px;margin-top:10px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--g2)}
+.sel.star .mini i{background:var(--gold)}
+/* tabs */
+.tabs{display:inline-flex;background:#fff;border-radius:30px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:30px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--g1);color:#fff}
+/* seller cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.sc{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,60,40,.06);border-left:5px solid var(--g2)}
+.sc.no{border-left-color:var(--red)}
+.sc.na{border-left-color:#b9c6c2}
+.sc h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:12px}
+.pill.ok{background:var(--g3);color:var(--g1)}
+.pill.no{background:#fbe7e5;color:var(--red)}
+.pill.na{background:#eef2f1;color:var(--mut)}
+.pill.gd{background:#fbf3e2;color:#8a6414}
+.met{margin-top:10px}
+.met .r{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.met .tr{height:8px;background:var(--line);border-radius:5px;margin-top:3px;position:relative;overflow:hidden}
+.met .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.met .tr em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* ranking */
+.rk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk:last-child{border:0}
+.pos{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--g3);color:var(--g1);flex:none}
+.rk.t1 .pos{background:var(--gold);color:#fff}
+.rk .info{flex:1}
+.rk .info b{font-size:15px}
+.rk .tr{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:5px}
+.rk .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g1));border-radius:8px;width:0;transition:width 1.6s}
+.rk .tr i.over{background:linear-gradient(90deg,#e8c46a,var(--gold))}
+.rk .num{font-weight:800;font-size:18px;width:60px;text-align:right}
+.chk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.chk div{font-size:12px;padding:8px;border-radius:8px;text-align:center;font-weight:700}
+.chk .y{background:var(--g3);color:var(--g1)}.chk .n{background:#fbe7e5;color:var(--red)}.chk .q{background:#fbf3e2;color:#8a6414}
+/* alerts */
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.al{background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px}
+.dot.r{background:var(--red);animation:pulse-r 1.2s infinite}
+.dot.y{background:var(--gold);animation:pulse-y 1.6s infinite}
+.dot.g{background:var(--g2)}
+@keyframes pulse-r{0%{box-shadow:0 0 0 0 rgba(192,57,43,.7)}100%{box-shadow:0 0 0 10px rgba(192,57,43,0)}}
+@keyframes pulse-y{0%{box-shadow:0 0 0 0 rgba(200,151,43,.7)}100%{box-shadow:0 0 0 10px rgba(200,151,43,0)}}
+.al b{font-size:14px}.al p{font-size:13px;color:var(--mut)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--g1);color:#fff;font-weight:700;padding:9px 8px;text-align:center;position:sticky;top:0}
+th:first-child{text-align:left;border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+td:first-child{text-align:left;font-weight:700}
+tr:nth-child(even) td{background:#fafcfb}
+.up{color:#0a8a5f;font-weight:800}.dn{color:var(--red);font-weight:800}.nd{color:#a3b0ac}
+.tw{overflow-x:auto}
+/* carteira */
+.cfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cfil select,.cfil input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cfil input{flex:1;min-width:180px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.sq{width:12px;height:12px;border-radius:3px;display:inline-block}
+.prio1{background:var(--red)}.prio2{background:var(--gold)}.prio3{background:#e9d36b}
+.cw{max-height:520px;overflow:auto;border-radius:10px}
+.wa{display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#25D366;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:14px}
+.grp td{background:var(--g3)!important;color:var(--g1);font-weight:800;text-align:left}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,30,22,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.ov.show{display:flex}
+.md{background:#fff;border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;animation:pop .5s cubic-bezier(.2,1.4,.4,1);position:relative}
+@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.mh{background:linear-gradient(135deg,#004d39,var(--g1),var(--g2));color:#fff;padding:26px 24px 22px;text-align:center;border-radius:22px 22px 0 0;position:relative;overflow:hidden}
+.mh.star{background:linear-gradient(135deg,#7a5608,var(--gold),#f1cf7b)}
+.mh .av{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid #fff;display:grid;place-items:center;margin:0 auto;font-size:32px;font-weight:800;animation:spin-in .8s ease}
+@keyframes spin-in{from{transform:rotate(-200deg) scale(0)}to{transform:none}}
+.mh h3{font-size:30px;margin-top:10px;letter-spacing:.5px}
+.mh .congr{font-size:15px;opacity:.95;margin-top:4px}
+.close{position:absolute;right:14px;top:12px;background:rgba(255,255,255,.2);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.mb{padding:20px 22px 24px}
+.msg{background:var(--g3);border-radius:14px;padding:14px 16px;font-size:15px;color:#114c3b}
+.ach{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ach span{font-size:13px;font-weight:800;padding:6px 12px;border-radius:20px;background:#fbf3e2;color:#7a5608;border:1px solid #efd9a6;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.mstats div{background:#f6faf8;border-radius:12px;padding:10px;text-align:center}
+.mstats b{display:block;font-size:22px;color:var(--g1)}
+.mstats small{font-size:12px;color:var(--mut)}
+.next{margin-top:16px;border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;font-size:14px}
+.next b{color:#8a6414}
+.btn{display:inline-block;margin-top:16px;background:var(--g1);color:#fff;border:0;font:inherit;font-weight:800;padding:11px 20px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--g1);border:2px solid var(--g1);margin-left:6px}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:30px 0}
+.rule{margin-top:16px;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:15px;flex-wrap:wrap}
+.rule .t{display:flex;gap:8px}.rule .t span{font-weight:800;padding:6px 12px;border-radius:20px;background:var(--g3);color:var(--g1)}
+.qt{width:100%;margin-top:14px;font-size:14px}.qt td,.qt th{padding:7px 6px}
+.okc{color:#0a8a5f;font-weight:800}.noc{color:var(--red);font-weight:800}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.headline{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.big{font-size:64px}.chk{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.rings{grid-template-columns:repeat(3,1fr)}.ring svg{width:70px;height:70px}.mstats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">CARTÃO DE TODOS | CAMPO GRANDE MS<small>Painel de Vendas, Novembro 2026 · Mês fechado</small></div>
+      <div class="upd"><span class="live"></span>Dados até <b id="lastd"></b></div>
+    </div>
+    <div class="headline">
+      <div>
+        <div class="kicker">Vendas da unidade em novembro</div>
+        <div class="big"><b id="cnt">0</b> <span>/ <b id="metaT"></b> meta</span></div>
+        <div class="badge-win" id="winBadge">META BATIDA</div>
+        <div class="bar"><i id="mbar"></i><div class="mk" id="mk"></div></div>
+        <div class="barlbl"><span>0</span><span id="mkl"></span><span id="mxl"></span></div>
+      </div>
+      <div class="rings" id="rings"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="rule" id="rule"></div>
+  <section class="reveal">
+    <h2>Clique no seu nome</h2>
+    <p class="sub">Cada vendedor tem um recado de fechamento de mês. Toque no card para abrir.</p>
+    <div class="pick" id="pick"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Ranking da premiação R$ 1.000</h2>
+    <p class="sub">Requisitos: 100 vendas, APP e PL nas duas quinzenas, QYC ≥ 75%, cashback no mês, 3 Refuturiza por quinzena e meta individual de TIM Controle.</p>
+    <div class="card" id="rank"></div>
+    <div class="card" id="bonus" style="margin-top:12px"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Indicadores por vendedor</h2>
+    <p class="sub">Elegibilidade por quinzena: APP ≥ 75% e PL ativa ≥ 50%. A linha escura marca a meta.</p>
+    <div class="tabs" id="qtabs">
+      <button data-q="q1">1ª Quinzena</button><button data-q="q2">2ª Quinzena</button><button data-q="mes" class="on">Mês</button>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Alertas e destaques</h2>
+    <p class="sub">Quem precisa de atenção para dezembro e quem puxou o resultado.</p>
+    <div class="alerts" id="alerts"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Refuturiza e TIM Controle</h2>
+    <p class="sub">Refuturiza: mínimo de 3 ativações por vendedor em cada quinzena.</p>
+    <div class="card tw"><table id="reftb"></table></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Comparativo 1ª x 2ª quinzena</h2>
+    <p class="sub">Variação da 1ª para a 2ª quinzena. Quem entrou na 2ª quinzena aparece só na coluna Q2.</p>
+    <div class="card tw"><table id="comp"></table></div>
+  </section>
+
+  <section class="reveal" id="carteiraSec">
+    <h2>Carteira Pendente</h2>
+    <p class="sub">Clientes de novembro sem APP e/ou sem PL ativa. Toque no botão para chamar no WhatsApp.</p>
+    <div class="legend"><span><i class="sq prio1"></i>APP + PL pendentes (prioridade máxima)</span><span><i class="sq prio2"></i>Só APP pendente</span><span><i class="sq prio3"></i>Só PL pendente</span></div>
+    <div class="cfil">
+      <select id="fSel"></select>
+      <select id="fQ"><option value="0">Mês inteiro</option><option value="1">1ª Quinzena</option><option value="2">2ª Quinzena</option></select>
+      <select id="fP"><option value="0">Todas as pendências</option><option value="1">APP + PL</option><option value="2">Só APP</option><option value="3">Só PL</option></select>
+      <input id="fS" placeholder="Buscar cliente">
+    </div>
+    <div class="card" style="padding:8px"><div class="cw"><table id="cart"></table></div></div>
+  </section>
+
+  <footer>Fonte: Vendas Realizadas (filiados), Produtividade por Vendedor (total da unidade), Cashback Gerado e Relatório Refuturiza de novembro/2026. TIM Controle: total informado pela gestão.</footer>
+</div>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+
+<script>
+const DATA={"last": "30/11/2026", "unit": {"v": 874, "qyc": 63.5, "app": 77.9, "homol": 815, "nhomol": 26}, "meta": 700, "ref": {"tot": 72, "q1": 14, "q2": 58, "outros": 3, "meta": 70}, "tim": {"tot": 43, "meta": 40}, "sellers": [{"short": "Janderson", "full": "Janderson Patrick Silva de Souza", "q1": {"v": 51, "app": 82.4, "pl": 72.5, "qyc": 94.1}, "q2": {"v": 89, "app": 76.4, "pl": 56.2, "qyc": 82.0}, "mes": {"v": 140, "app": 78.6, "pl": 62.1, "qyc": 86.4}, "el1": true, "el2": true, "ref1": 3, "ref2": 5, "cb": true, "pend": [{"nome": "Tais Nara Da Silva Lopes", "data": "04/11", "tel": "(67) 99232-0534", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Joselito Nunes De Almeida", "data": "09/11", "tel": "(67) 99191-1249", "app": false, "pl": false, "qyc": 0, "q": 1}, {"nome": "Valdemir Benedito De Arruda", "data": "06/11", "tel": "(67) 99623-3622", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Orisete De Oliveira", "data": "05/11", "tel": "(67) 99140-9326", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Maria Audete Silva Dos Santos", "data": "06/11", "tel": "(67) 99816-4747", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Gerline Jeannot", "data": "09/11", "tel": "(67) 98147-6367", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Nycole Lopes Menezes Dos Santos", "data": "10/11", "tel": "(67) 99631-7996", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Zilda Paes De Barros", "data": "10/11", "tel": "(95) 99130-9789", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Raimundo Alves Carrelo", "data": "11/11", "tel": "(67) 99731-9760", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Maria Auxiliadora Da Silva Coxev", "data": "24/11", "tel": "(67) 99129-6362", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nathally Palacio De Araujo", "data": "30/11", "tel": "(67) 99305-5211", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Michael Eder Pereira Rodrigues", "data": "28/11", "tel": "(67) 98125-1655", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Leonardo Toledo Nogueira", "data": "21/11", "tel": "(67) 98110-7487", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Maria Cristina Nascimento", "data": "23/11", "tel": "(67) 99248-4784", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Camila Aparecida Da Silva", "data": "24/11", "tel": "(67) 99130-5868", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Katiely De Matos Cardoso", "data": "25/11", "tel": "(67) 99198-2825", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nilza Daniele Jara Barbosa", "data": "25/11", "tel": "(67) 98194-6414", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Vilson Martins De Oliveira", "data": "26/11", "tel": "(67) 98140-3064", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Katiana Fialho Da Silva Marques", "data": "26/11", "tel": "(67) 99840-5957", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Zuleica Mazetti De Souza Santos", "data": "27/11", "tel": "(67) 99200-1590", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Marcilia Nogueira Barbosa", "data": "27/11", "tel": "(67) 99982-1690", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Cintia Salazar Chaves", "data": "27/11", "tel": "(67) 99142-3996", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Flavia Carolina Sanches Lima", "data": "27/11", "tel": "(67) 98156-9120", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Angelica Pereira De Oliveira", "data": "28/11", "tel": "(67) 99300-1887", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Kauanny Vitória Moura Coimbra", "data": "30/11", "tel": "(67) 99298-6548", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Cleuza Marina Vilhalva", "data": "30/11", "tel": "(67) 99971-9599", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Claudiomar Augusto Soares Guindo", "data": "30/11", "tel": "(67) 99213-1933", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Rosemary Conceição Medina Barbosa", "data": "30/11", "tel": "(67) 99240-8026", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Rafael Pigossi Papalia", "data": "30/11", "tel": "(67) 98205-3878", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Fernanda Soares De Andrade", "data": "30/11", "tel": "(67) 98224-5036", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Raquel Amanda Meireles Pinheiro", "data": "05/11", "tel": "(97) 99195-4591", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Eloisa Helena Sousa Ferreira", "data": "06/11", "tel": "(67) 99199-7132", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Suzana Codoro Lopes Ibanez", "data": "07/11", "tel": "(67) 99144-0004", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Flavia Da Silva Gonçalves", "data": "09/11", "tel": "(67) 99946-8885", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Rosemeire Cardoso Moreira", "data": "10/11", "tel": "(67) 99939-0158", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Abigail Medina Da Silva Carvalho", "data": "27/11", "tel": "(67) 99285-5837", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Deborah Vitoria De Oliveira Ramos", "data": "17/11", "tel": "(67) 99195-2381", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Fabiana Mareco Martins", "data": "19/11", "tel": "(67) 99291-2953", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lucileni Aparecida Isidoro Da Silva", "data": "19/11", "tel": "(67) 99192-0552", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Roberta Da Silva Fernandes", "data": "23/11", "tel": "(67) 98197-7140", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marcela Chaves Neves", "data": "24/11", "tel": "(67) 99154-6951", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Aline Jose", "data": "24/11", "tel": "(67) 92001-1950", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lilian Francisca Barros Vieira", "data": "24/11", "tel": "(67) 99932-7958", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Cibele Aparecida Lazarini Marcal", "data": "25/11", "tel": "(67) 99202-3817", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Iraci Rodrigues Lourenço Da Silva", "data": "26/11", "tel": "(67) 99135-3992", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eliene Da Silva Dos Santos", "data": "26/11", "tel": "(67) 99612-7176", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Antonia Herica Da Silva Rodrigues", "data": "27/11", "tel": "(67) 99224-0978", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Paulo Cesar Vichini", "data": "27/11", "tel": "(67) 99308-1339", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Adriano Hakira Iwahara", "data": "27/11", "tel": "(67) 99274-2905", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Janaina Araujo De Oliveira", "data": "27/11", "tel": "(67) 99130-4393", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Andresa De Melo Borges Borges", "data": "28/11", "tel": "(67) 99179-1941", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Maria Do Carmo Da Silva Oliveira", "data": "30/11", "tel": "(67) 99603-6777", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Norma Martins De Oliveira", "data": "30/11", "tel": "(67) 99124-2692", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Jéssica", "full": "Jessica Thalia da Silva Posca", "q1": {"v": 36, "app": 83.3, "pl": 75.0, "qyc": 90.7}, "q2": {"v": 71, "app": 64.8, "pl": 39.4, "qyc": 93.9}, "mes": {"v": 107, "app": 71.0, "pl": 51.4, "qyc": 92.8}, "el1": true, "el2": false, "ref1": 2, "ref2": 6, "cb": true, "pend": [{"nome": "Maria Nelci Maciel Kulinski", "data": "03/11", "tel": "(67) 99155-9408", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Agostinho Da Silva Guttierrez", "data": "04/11", "tel": "(67) 99872-7801", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Rosangela Fonseca", "data": "10/11", "tel": "(65) 99345-2157", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Dorvanir Boaventura De Oliveira Da Silva", "data": "10/11", "tel": "(67) 99221-6869", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Mariana Luiza Cerino Cilli", "data": "12/11", "tel": "(67) 99349-3721", "app": false, "pl": false, "qyc": 0, "q": 1}, {"nome": "Rosa Blanco Gutierres", "data": "13/11", "tel": "(67) 99644-4238", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Maria Helena Dos Santos", "data": "18/11", "tel": "(67) 98448-5553", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eclair Oliveira Do Ouro", "data": "28/11", "tel": "(67) 99176-5173", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Pauline Cazeto Telles Rodrigues", "data": "30/11", "tel": "(67) 99251-8780", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Alvenil De Oliveira", "data": "17/11", "tel": "(67) 98419-1388", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Sonia Maria De Queiroz", "data": "18/11", "tel": "(67) 99238-6207", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Felicia Marta Salvatierra", "data": "23/11", "tel": "(67) 99197-7396", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Fernanda Da Silva Zanata", "data": "23/11", "tel": "(67) 99349-9598", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Samantha Vilagra Pereira", "data": "24/11", "tel": "(67) 98402-7577", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Sally Gabriela Loureiro Rodriguez", "data": "24/11", "tel": "(67) 99142-9894", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eliane Rita Soares Dos Santos", "data": "25/11", "tel": "(11) 98338-7704", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ana Caroline Soares Lima", "data": "26/11", "tel": "(67) 99178-1752", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ivone Jose Da Silva De Almeida", "data": "27/11", "tel": "(67) 99121-0672", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lauro Bispo Osteniano", "data": "27/11", "tel": "(67) 99983-6193", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Elisandra Silveria Toledo", "data": "28/11", "tel": "(67) 99114-9858", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Maria Lidia De Souza", "data": "30/11", "tel": "(67) 99127-8636", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Fabricio Henrique De Abreu Baptista", "data": "30/11", "tel": "(67) 98482-0691", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Dalva Aparecida Da Silva", "data": "30/11", "tel": "(67) 99335-7846", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Erica Ivo Paes", "data": "30/11", "tel": "(67) 98127-3489", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Karina Da Silva Arruda", "data": "30/11", "tel": "(67) 92000-1863", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Kamila Da Silva Arruda", "data": "30/11", "tel": "(67) 99331-9153", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Luzia Paula Corrêa", "data": "30/11", "tel": "(67) 99680-0615", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Micaela Lima Acosta", "data": "30/11", "tel": "(67) 98189-8614", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Rosaria Conceição Da Silva", "data": "30/11", "tel": "(67) 98158-1296", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Simone Fortunato", "data": "30/11", "tel": "(67) 99239-1785", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Cristiane De Souza Galeano", "data": "30/11", "tel": "(67) 99257-9856", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Adao Fernandes Lopes Junior", "data": "14/11", "tel": "(67) 99806-0519", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Diana Paula Araujo Costa", "data": "03/11", "tel": "(67) 98459-4888", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Gabriel Alves Arrais", "data": "11/11", "tel": "(67) 99269-8690", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Natara Silva Nogueira Oliveira", "data": "25/11", "tel": "(67) 99219-1866", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Natalie Munik Alves Ferreira", "data": "16/11", "tel": "(67) 99667-0190", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Sanderson Serafim Mariano", "data": "16/11", "tel": "(67) 99258-4949", "app": true, "pl": false, "qyc": 67, "q": 2}, {"nome": "Josue Antonio Alves Da Silva", "data": "17/11", "tel": "(67) 99903-7764", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Gismaire Aparecida Da Costa Vacchiano", "data": "17/11", "tel": "(67) 98214-6666", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Luci Maura Silva Barbeira", "data": "24/11", "tel": "(67) 99167-7152", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Silvia Regina Marcelino", "data": "25/11", "tel": "(67) 99290-7716", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nilva Valmi Smaniotto", "data": "25/11", "tel": "(67) 99172-6868", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nathali Amorim Domingo Gomes Machado", "data": "25/11", "tel": "(67) 99174-4226", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Veronica Pires Machado", "data": "25/11", "tel": "(67) 99931-6542", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jessica Camila De Aquino Gimenes", "data": "27/11", "tel": "(67) 99320-3738", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Simone Gabriela Sides Cuevas", "data": "27/11", "tel": "(67) 99812-9654", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Fabianna Goncalves Vieira", "data": "27/11", "tel": "(67) 99636-4844", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Amanda Alves", "data": "27/11", "tel": "(67) 99200-7448", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nilza Arruda De Jesus", "data": "27/11", "tel": "(67) 99347-7068", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Julianna Grance Pereira", "data": "27/11", "tel": "(67) 99977-0361", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lucas De Souza Montanho", "data": "28/11", "tel": "(67) 98456-9806", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lucilio Matias Do Nascimento", "data": "30/11", "tel": "(67) 99917-5347", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Leandro", "full": "Leandro Vinicius Gomes dos Reis", "q1": {"v": 16, "app": 81.2, "pl": 43.8, "qyc": 79.2}, "q2": {"v": 60, "app": 50.0, "pl": 28.3, "qyc": 68.9}, "mes": {"v": 76, "app": 56.6, "pl": 31.6, "qyc": 71.1}, "el1": false, "el2": false, "ref1": 3, "ref2": 6, "cb": true, "pend": [{"nome": "Joao Roberto Rodrigues", "data": "03/11", "tel": "(67) 99924-9273", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Rafhael Lucas Dias De Alencar Torres", "data": "05/11", "tel": "(67) 99289-6841", "app": false, "pl": false, "qyc": 0, "q": 1}, {"nome": "Sandra Cristina Cavalari", "data": "11/11", "tel": "(67) 99200-2616", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Neuza Jara", "data": "26/11", "tel": "(67) 99114-9919", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Cristina Rolon Cristaldo Villalba", "data": "24/11", "tel": "(67) 98437-3539", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Kamila De Azevedo Couto", "data": "18/11", "tel": "(67) 99104-3232", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jorge Eduardo Rolon", "data": "17/11", "tel": "(67) 99269-4351", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Francisco De Barros Borges", "data": "24/11", "tel": "(67) 99192-8147", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Adriana Rodrigues Da Silva", "data": "16/11", "tel": "(67) 99280-8388", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Rosinei Dias", "data": "17/11", "tel": "(67) 99942-4872", "app": false, "pl": false, "qyc": 33, "q": 2}, {"nome": "Ariane Silva De Jesus", "data": "18/11", "tel": "(18) 99178-8150", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Kelly Silvestre Da Silva", "data": "19/11", "tel": "(67) 99124-7364", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Iracy Pereira Vasconcelos", "data": "23/11", "tel": "(67) 99106-4259", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eliade Da Silva", "data": "23/11", "tel": "(67) 99642-4406", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Damiao Pereira Mauricio", "data": "24/11", "tel": "(67) 99660-1907", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Joao Efesio Da Silva", "data": "24/11", "tel": "(67) 99178-1980", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eliza Da Cruz Rolon", "data": "24/11", "tel": "(65) 99953-4678", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Manoel Ciriaco Da Silva", "data": "25/11", "tel": "(67) 99941-1299", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Elizete Ribeiro", "data": "25/11", "tel": "(67) 99161-7257", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marli Lino Brito Monteiro", "data": "25/11", "tel": "(18) 99641-7361", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marina Nunes Dos Santos", "data": "25/11", "tel": "(67) 99199-4990", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Lucila Cardoso", "data": "26/11", "tel": "(67) 99302-9013", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eloir Maria Silva De Souza", "data": "26/11", "tel": "(67) 99608-7631", "app": false, "pl": false, "qyc": 33, "q": 2}, {"nome": "Juliana Cubel Pinto", "data": "27/11", "tel": "(67) 99301-2935", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Adelson Lopes", "data": "30/11", "tel": "(67) 99330-9547", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Shipon", "data": "30/11", "tel": "(11) 95869-5578", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marcia Rosangela Santos Da Silva", "data": "30/11", "tel": "(67) 99110-6059", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Olidia Wudarski", "data": "30/11", "tel": "(65) 99313-4949", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Tatiana Gasparino Da Silva", "data": "30/11", "tel": "(67) 99161-5108", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Everton De Souza Lopes Das Dores", "data": "30/11", "tel": "(67) 99316-1309", "app": false, "pl": false, "qyc": 67, "q": 2}, {"nome": "Ademilson Pereira Filho", "data": "30/11", "tel": "(67) 99643-3528", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Denise De Castro Velasco", "data": "30/11", "tel": "(67) 98118-2519", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Clarice Menegildo Dos Santos", "data": "30/11", "tel": "(67) 99340-4215", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Nadia Jacqueline Da Silva", "data": "11/11", "tel": "(67) 99169-5338", "app": true, "pl": false, "qyc": 67, "q": 1}, {"nome": "Douglas Tavares Carvalho", "data": "03/11", "tel": "(67) 98153-0263", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Afonso Jose Bezerra Novaes", "data": "09/11", "tel": "(67) 99106-5919", "app": true, "pl": false, "qyc": 0, "q": 1}, {"nome": "Joao Batista De Andrade", "data": "04/11", "tel": "(67) 99238-8649", "app": true, "pl": false, "qyc": 67, "q": 1}, {"nome": "Marlene Aleixo De Castro", "data": "13/11", "tel": "(67) 99249-8702", "app": true, "pl": false, "qyc": 33, "q": 1}, {"nome": "Jessica Rodrigues De Lima", "data": "09/11", "tel": "(67) 98112-6138", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Mirielli Silva Franco Rovati", "data": "16/11", "tel": "(67) 98182-9464", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Abadia De Carvalho Nascimento De Souza", "data": "27/11", "tel": "(67) 99173-4471", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Cleide Ignacio Moreira Cruz", "data": "18/11", "tel": "(67) 99137-9738", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Ione Froes", "data": "18/11", "tel": "(67) 99246-0713", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Vanja Michelle Neris Da Costa Leite", "data": "27/11", "tel": "(67) 99118-6200", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Andrea Souza Lopes Benites", "data": "19/11", "tel": "(67) 99300-3467", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Rodrigo Claro Acosta", "data": "27/11", "tel": "(67) 99342-3577", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Walter Pereira Dos Reis", "data": "16/11", "tel": "(67) 99991-9707", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jucelia Porfiro Rosa", "data": "18/11", "tel": "(67) 99669-9055", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Deise Maria Da Silva", "data": "25/11", "tel": "(67) 99922-2544", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Adriana Ribeiro Mendes", "data": "26/11", "tel": "(67) 98121-2569", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Tatiane Sanches Da Silva", "data": "27/11", "tel": "(67) 99804-6335", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Renata De Oliveira Gonçalves Cochev", "data": "27/11", "tel": "(67) 99215-9424", "app": true, "pl": false, "qyc": 0, "q": 2}]}, {"short": "Daniele", "full": "Daniele Fernandes Anunciação", "q1": {"v": 19, "app": 84.2, "pl": 52.6, "qyc": 71.9}, "q2": {"v": 52, "app": 71.2, "pl": 55.8, "qyc": 80.1}, "mes": {"v": 71, "app": 74.6, "pl": 54.9, "qyc": 77.9}, "el1": true, "el2": false, "ref1": 2, "ref2": 5, "cb": true, "pend": [{"nome": "Iara Célia Silva Candido Machado", "data": "05/11", "tel": "(67) 99232-2552", "app": false, "pl": false, "qyc": 0, "q": 1}, {"nome": "Lindameires De Arruda Sales", "data": "13/11", "tel": "(67) 99927-4788", "app": false, "pl": false, "qyc": 100, "q": 1}, {"nome": "Lucimar Barbosa Da Costa", "data": "13/11", "tel": "(67) 99986-3452", "app": false, "pl": false, "qyc": 0, "q": 1}, {"nome": "Rosilene Dos Santos", "data": "23/11", "tel": "(67) 99257-8907", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Daniel De Arruda Neves", "data": "30/11", "tel": "(67) 98474-4874", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Patricia Ferreira Dos Santos", "data": "30/11", "tel": "(67) 99198-4509", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Leticia Do Amaral", "data": "18/11", "tel": "(67) 99220-0692", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Marcelo De Carvalho Rocha", "data": "17/11", "tel": "(67) 98215-2828", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Geovani Bogarim Cardoso", "data": "25/11", "tel": "(67) 98178-2205", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ronaldo Pereira De Almeida", "data": "26/11", "tel": "(67) 99322-4207", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Esio Bonifacio Da Costa", "data": "26/11", "tel": "(67) 99198-9472", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Clenilsa Oliveira Batista", "data": "27/11", "tel": "(67) 99210-7134", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Kelly Roberto Costa Gomes", "data": "27/11", "tel": "(67) 99131-0024", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Diana Ponciano Gomes", "data": "27/11", "tel": "(67) 99942-9046", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Eliane De Lima Silva", "data": "30/11", "tel": "(67) 99275-5906", "app": false, "pl": false, "qyc": 67, "q": 2}, {"nome": "Marcia Maria Tolini", "data": "30/11", "tel": "(67) 99148-3615", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Jean Ortega Lima", "data": "30/11", "tel": "(67) 99318-3377", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Josefa Maria Da Silva", "data": "30/11", "tel": "(67) 99318-7235", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Maria Jose Da Silva Francisco", "data": "09/11", "tel": "(67) 99653-7245", "app": true, "pl": false, "qyc": 67, "q": 1}, {"nome": "Graziele Garcia Graca", "data": "06/11", "tel": "(67) 99223-9473", "app": true, "pl": false, "qyc": 0, "q": 1}, {"nome": "Valdirene Francisca De Novais", "data": "11/11", "tel": "(67) 99191-2625", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Claudiney De Araujo Bento", "data": "05/11", "tel": "(67) 99344-2711", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Renata Vieira De Lima", "data": "06/11", "tel": "(67) 98165-6132", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Lúcia Cáceres Benítez De Oliveira", "data": "11/11", "tel": "(67) 99260-4418", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Patricia Christimann Santos", "data": "28/11", "tel": "(67) 98168-6106", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Renato Cruz Santos", "data": "27/11", "tel": "(67) 99626-8528", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Pamela Cristina De Souza", "data": "25/11", "tel": "(67) 99189-4665", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Priscila Francielli Oyatomari", "data": "17/11", "tel": "(67) 99226-3735", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nilza Correa Cavalheiro", "data": "16/11", "tel": "(67) 99276-1791", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Norman Percial Dacy Neto", "data": "16/11", "tel": "(67) 98148-6266", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jose Vilmar De Macedo Alves", "data": "17/11", "tel": "(67) 99256-8694", "app": true, "pl": false, "qyc": 33, "q": 2}, {"nome": "Maria Aparecida Ferreira Simão", "data": "27/11", "tel": "(67) 99299-8771", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Polyana", "full": "Polyana Candido de Araujo", "q1": {"v": 11, "app": 90.9, "pl": 81.8, "qyc": 97.0}, "q2": {"v": 37, "app": 67.6, "pl": 43.2, "qyc": 93.7}, "mes": {"v": 48, "app": 72.9, "pl": 52.1, "qyc": 94.5}, "el1": true, "el2": false, "ref1": 0, "ref2": 9, "cb": true, "pend": [{"nome": "Leonardo Coenga Teixeira", "data": "13/11", "tel": "(67) 99917-4390", "app": false, "pl": false, "qyc": 67, "q": 1}, {"nome": "Leni Dos Santos Da Silva", "data": "18/11", "tel": "(67) 99181-7134", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ana Carolina Feitosa Ramos", "data": "30/11", "tel": "(67) 98178-5728", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Celeida Aparecida Da Silva", "data": "27/11", "tel": "(67) 99154-3294", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Sebastiao Lopes Barbosa", "data": "16/11", "tel": "(67) 99261-9171", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Valeria Moura De Souza", "data": "17/11", "tel": "(67) 98121-6300", "app": false, "pl": false, "qyc": 67, "q": 2}, {"nome": "Claudineia Carvalho", "data": "24/11", "tel": "(67) 99287-5314", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marina Larrea", "data": "27/11", "tel": "(67) 99172-9287", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Emilio Fons Jorge", "data": "27/11", "tel": "(67) 98439-1525", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jean Flávio Miéres Casarin", "data": "27/11", "tel": "(67) 99227-2471", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Cleuza Da Silva", "data": "30/11", "tel": "(67) 99166-8662", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Cleonice Da Silva Fonseca", "data": "30/11", "tel": "(67) 99292-2633", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Onofre Francisco Da Silva", "data": "30/11", "tel": "(67) 99134-3562", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Maria Sonia Soares Silva", "data": "10/11", "tel": "(85) 99660-3721", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Fabio Welliton Felicidade Vilalva", "data": "25/11", "tel": "(67) 99220-4923", "app": true, "pl": false, "qyc": 67, "q": 2}, {"nome": "Antonio Dos Reis Ferreira", "data": "18/11", "tel": "(67) 99292-4076", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ademilsom Pereira De Laura", "data": "19/11", "tel": "(67) 99192-3010", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Caroline Melani Couto", "data": "24/11", "tel": "(67) 99305-5653", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Edgard Monteiro Salgado Junior", "data": "25/11", "tel": "(67) 99840-3516", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Arlete Dias Da Silva", "data": "26/11", "tel": "(67) 99811-5647", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ramao Da Conceiçao Da Silva", "data": "27/11", "tel": "(67) 99882-0496", "app": true, "pl": false, "qyc": 67, "q": 2}, {"nome": "Eliton Gomes Da Silva", "data": "28/11", "tel": "(67) 99929-3444", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marina Vareiro Maciel", "data": "28/11", "tel": "(67) 99671-5972", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Mathias", "full": "Mathias do Amaral Castilho", "q1": null, "q2": {"v": 44, "app": 86.4, "pl": 56.8, "qyc": 96.2}, "mes": {"v": 44, "app": 86.4, "pl": 56.8, "qyc": 96.2}, "el1": null, "el2": true, "ref1": 0, "ref2": 9, "cb": false, "pend": [{"nome": "Larissa Nascimento Ferreira", "data": "30/11", "tel": "(67) 99311-6668", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Gilziane Maiara Sobeira Calves", "data": "30/11", "tel": "(67) 99918-7211", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Olivia Aparecida Quintana Padilha", "data": "30/11", "tel": "(67) 99248-1366", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Vania Cristina Soares Arguelho", "data": "30/11", "tel": "(67) 99254-6621", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Leonice Da Cunha", "data": "30/11", "tel": "(67) 99334-9297", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Tania Mara Correa Pinheiro De Souza", "data": "30/11", "tel": "(67) 99625-5979", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Rafaela Souza Silva Freitas", "data": "24/11", "tel": "(67) 98406-0364", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Adrielly Ferreira De Souza", "data": "17/11", "tel": "(67) 99346-4882", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Angelice Do Prado Nunhez", "data": "19/11", "tel": "(67) 98125-4351", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Elenir Miranda Furtado", "data": "23/11", "tel": "(67) 99603-5471", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Suzana Parente Segura", "data": "24/11", "tel": "(67) 99234-7332", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Érica De Oliveira Tolotti", "data": "25/11", "tel": "(67) 99159-0059", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Aline Ketlem Souza Fortunato", "data": "26/11", "tel": "(67) 99956-5571", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Bruna Prinieli Correa Mendes", "data": "26/11", "tel": "(67) 99210-2856", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Ednilda Ferreira Macedo", "data": "26/11", "tel": "(67) 99975-5953", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nelio Nascimento", "data": "28/11", "tel": "(67) 99133-5372", "app": true, "pl": false, "qyc": 33, "q": 2}, {"nome": "Luana Cristina Avalo Zatti", "data": "28/11", "tel": "(67) 99126-4670", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Eronilce Silva Barbosa Dos Santos", "data": "28/11", "tel": "(67) 99117-5418", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jessica Carmona Da Silva", "data": "30/11", "tel": "(67) 98169-9193", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Joyce", "full": "Joyce de Anunciação de Souza", "q1": {"v": 41, "app": 100.0, "pl": 95.1, "qyc": 95.1}, "q2": null, "mes": {"v": 41, "app": 100.0, "pl": 95.1, "qyc": 95.1}, "el1": true, "el2": null, "ref1": 3, "ref2": 0, "cb": true, "pend": [{"nome": "Justino Ramao Escobar", "data": "05/11", "tel": "(67) 99157-9760", "app": true, "pl": false, "qyc": 100, "q": 1}, {"nome": "Vanessa Vargas Correa", "data": "06/11", "tel": "(55) 99973-8320", "app": true, "pl": false, "qyc": 100, "q": 1}]}, {"short": "Pedro", "full": "Pedro Henrique Alves Ribeiro", "q1": null, "q2": {"v": 35, "app": 74.3, "pl": 51.4, "qyc": 85.7}, "mes": {"v": 35, "app": 74.3, "pl": 51.4, "qyc": 85.7}, "el1": null, "el2": false, "ref1": 0, "ref2": 15, "cb": false, "pend": [{"nome": "Lozinira Barbosa Lopes", "data": "30/11", "tel": "(67) 99948-0520", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Marcielle Caroline Reinaldi Valverde", "data": "30/11", "tel": "(67) 98464-9732", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Sandra Mara Reinaldi Cunha", "data": "30/11", "tel": "(44) 99821-0441", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Nilton Leandro", "data": "27/11", "tel": "(67) 99203-0572", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Leonardo Natali Gomes Dos Santos", "data": "30/11", "tel": "(67) 98453-2243", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Magnolia Dos Santos", "data": "30/11", "tel": "(67) 98117-7836", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Jucelene Gonçalves Barbosa", "data": "30/11", "tel": "(67) 99178-4658", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Madalena Fernandes Da Silva", "data": "30/11", "tel": "(67) 99879-8353", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Maria Esther Lopez Roa", "data": "30/11", "tel": "(67) 99237-5018", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Josenia Santos Rodrigues", "data": "26/11", "tel": "(67) 99162-6701", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Nildo Severino Da Silva", "data": "17/11", "tel": "(67) 99935-2330", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "João Lucas Chami Lima", "data": "19/11", "tel": "(67) 98115-4826", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "María Helena De Araujo", "data": "24/11", "tel": "(67) 99187-2024", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Pedro Felipe Da Silva Nicomedes", "data": "25/11", "tel": "(67) 99926-4951", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Almir Loubet Lopes", "data": "27/11", "tel": "(67) 99145-5678", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Larissa Francielly Franco Monteiro", "data": "27/11", "tel": "(67) 99128-0438", "app": true, "pl": false, "qyc": 0, "q": 2}, {"nome": "Valquiria Rocha Da Silva", "data": "28/11", "tel": "(67) 99158-3617", "app": true, "pl": false, "qyc": 100, "q": 2}]}, {"short": "Keisy", "full": "Keisy Ferreira Marques", "q1": null, "q2": {"v": 30, "app": 73.3, "pl": 66.7, "qyc": 82.2}, "mes": {"v": 30, "app": 73.3, "pl": 66.7, "qyc": 82.2}, "el1": null, "el2": false, "ref1": 0, "ref2": 1, "cb": false, "pend": [{"nome": "Pedro Henrique Chaves Dos Santos", "data": "27/11", "tel": "(67) 99216-9108", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Luzimara Marcelino De Souza", "data": "27/11", "tel": "(67) 98100-4833", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Cirila Bento", "data": "27/11", "tel": "(67) 99337-2082", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Lucas Matheus Da Silva", "data": "27/11", "tel": "(67) 98157-4713", "app": false, "pl": false, "qyc": 0, "q": 2}, {"nome": "Neusa Barbosa Da Silva", "data": "28/11", "tel": "(67) 99246-0344", "app": false, "pl": false, "qyc": 33, "q": 2}, {"nome": "Denise Costa Da Silva", "data": "30/11", "tel": "(67) 99182-2816", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Anderson Yukio Nishimoto", "data": "30/11", "tel": "(67) 99162-2442", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Argemiro Francisco", "data": "30/11", "tel": "(67) 99136-1039", "app": false, "pl": false, "qyc": 100, "q": 2}, {"nome": "Tereza Villalba", "data": "27/11", "tel": "(67) 99924-0197", "app": true, "pl": false, "qyc": 100, "q": 2}, {"nome": "Mariana Clara Cruz Nascimento", "data": "27/11", "tel": "(67) 99939-1961", "app": true, "pl": false, "qyc": 100, "q": 2}]}]};
+const $=s=>document.querySelector(s);
+const pct=v=>v==null?'-':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const S=DATA.sellers;
+S.forEach(s=>{s.ref=s.ref1+s.ref2;s.vm=s.mes?s.mes.v:0;s.newbie=!s.q1;s.ferias=(s.short==='Joyce');});
+const RULE='<b>Regra de elegibilidade por quinzena:</b> APP mínimo de <b>75%</b> e PL ativa mínima de <b>50%</b>.';
+$('#lastd').textContent=DATA.last;
+const U=DATA.unit, META=DATA.meta, perc=U.v/META*100;
+$('#metaT').textContent=META;
+
+/* counter + bar */
+function countUp(el,to,ms){let t0=null;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/ms,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+countUp($('#cnt'),U.v,2200);
+const MAXB=Math.max(U.v,META)*1.08;
+setTimeout(()=>{$('#mbar').style.width=(U.v/MAXB*100)+'%'},200);
+$('#mk').style.left=(META/MAXB*100)+'%';
+$('#mkl').textContent='Meta '+META;$('#mxl').textContent=Math.round(MAXB);
+$('#winBadge').textContent='META BATIDA · '+pct(perc)+' · +'+(U.v-META)+' vendas';
+
+/* rings */
+function ring(label,val,meta){const p=Math.min(val/meta,1),r=38,c=2*Math.PI*r;const ok=val>=meta;
+return `<div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${r}" stroke="rgba(255,255,255,.2)" stroke-width="9" fill="none"/>
+<circle class="rg" cx="46" cy="46" r="${r}" stroke="${ok?'#ffd978':'#fff'}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${c*(1-p)}" transform="rotate(-90 46 46)" style="transition:stroke-dashoffset 2s"/>
+<text x="46" y="52" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Arial">${Math.round(val/meta*100)}%</text></svg>
+<div class="n">${val} / ${meta}</div><div class="t">${label}</div>${ok?'<span class="ok">BATIDA</span>':''}</div>`}
+$('#rings').innerHTML=ring('Vendas unidade',U.v,META)+ring('Refuturiza',DATA.ref.tot,DATA.ref.meta)+ring('TIM Controle',DATA.tim.tot,DATA.tim.meta);
+setTimeout(()=>document.querySelectorAll('.rg').forEach(c=>c.style.strokeDashoffset=c.dataset.off),300);
+
+/* kpis */
+const teamV=S.reduce((a,s)=>a+s.vm,0);
+const eligQ2=S.filter(s=>s.el2).length, withQ2=S.filter(s=>s.q2).length;
+$('#kpis').innerHTML=[
+ [teamV,'Vendas do time ('+Math.round(teamV/U.v*100)+'% da unidade)',''],
+ [pct(U.app),'APP baixado (unidade)',U.app>=75?'':'gold'],
+ [pct(U.qyc),'QYC da unidade (meta 75%)',U.qyc>=75?'':'red'],
+ [U.homol+' / '+U.nhomol,'Homologados / não homologados',''],
+ [eligQ2+' de '+withQ2,'Elegíveis na 2ª quinzena',eligQ2/withQ2>=.5?'':'gold']
+].map(k=>`<div class="kpi ${k[2]}"><b>${k[0]}</b><small>${k[1]}</small></div>`).join('');
+
+$('#rule').innerHTML=`<div>${RULE} Abaixo de qualquer um dos dois, a quinzena fica fora da elegibilidade.</div><div class="t"><span>APP ≥ 75%</span><span>PL ≥ 50%</span></div>`;
+/* awards */
+const topOf=(f)=>S.filter(s=>f(s)!=null).sort((a,b)=>f(b)-f(a))[0];
+const topV=topOf(s=>s.vm), topRef=topOf(s=>s.ref), topQ=topOf(s=>s.mes&&s.mes.v>=20?s.mes.qyc:null), topApp=topOf(s=>s.mes&&s.mes.v>=20?s.mes.app:null), topPL=topOf(s=>s.mes&&s.mes.v>=20?s.mes.pl:null);
+const newTop=topOf(s=>s.newbie?s.vm:null);
+const ranked=[...S].sort((a,b)=>b.vm-a.vm);
+function achievements(s){const a=[];
+ if(s===topV)a.push('Maior volume de vendas do time');
+ if(s.vm>=100)a.push('Clube dos 100');
+ if(s===topRef)a.push('Líder em Refuturiza');
+ if(s===topQ)a.push('Melhor qualidade cadastral');
+ if(s===topApp)a.push('Maior % de APP');
+ if(s===topPL)a.push('Maior % de PL ativa');
+ if(s.el1&&s.el2)a.push('Elegível nas duas quinzenas');
+ else if(s.el1&&s.q2==null)a.push('Elegível na quinzena trabalhada');
+ if(s.newbie&&s.el2)a.push('Estreia elegível');
+ if(s===newTop)a.push('Melhor estreia do mês');
+ if(s.ref1>=3&&s.ref2>=3)a.push('Refuturiza em dia nas 2 quinzenas');
+ if(s.mes&&s.mes.qyc>=90)a.push('QYC acima de 90%');
+ if(s.newbie)a.push('Primeiro mês no time');
+ a.push('Mês de 3 metas batidas');
+ return a}
+function nextStep(s){
+ const q=s.q2||s.q1, n=q.v;
+ const lastQ=s.q2?'2ª':'1ª';
+ const _n=n, apps=Math.round(q.app*n/100), pls=Math.round(q.pl*n/100);
+ const needA=Math.max(0,Math.ceil(.75*n-apps)), needP=Math.max(0,Math.ceil(.5*n-pls));
+ const t=[];
+ if(needA>0)t.push(`faltaram <b>${needA}</b> app${needA>1?'s':''} baixado${needA>1?'s':''}`);
+ if(needP>0)t.push(`faltaram <b>${needP}</b> PL${needP>1?'s':''} ativa${needP>1?'s':''}`);
+ if((s.q1&&s.ref1<3)||(s.q2&&s.ref2<3))t.push('Refuturiza abaixo de 3 em alguma quinzena');
+ if(!s.cb)t.push('cashback não gerado no mês');
+ if(!t.length)return 'Indicadores redondos. O desafio de dezembro é manter o padrão e puxar o volume.';
+ return 'Para dezembro: na '+lastQ+' quinzena (mínimos APP 75% e PL 50%) '+t.join(', ')+'. Sua carteira pendente tem <b>'+s.pend.length+'</b> cliente'+(s.pend.length!==1?'s':'')+' para resgatar.';
+}
+function message(s){const pos=ranked.indexOf(s)+1;
+ if(s===topV)return `Parabéns, ${s.short}! Você fechou novembro como o maior vendedor do time, com ${s.vm} vendas. Esse número carregou a unidade para além da meta. Obrigado pela entrega!`;
+ if(s.vm>=100)return `Parabéns, ${s.short}! ${s.vm} vendas em novembro e lugar garantido no Clube dos 100. Resultado de quem trabalhou forte o mês inteiro.`;
+ if(s.newbie)return `Parabéns, ${s.short}! Primeiro mês no time e já ${s.vm} vendas na conta. Estreia que mostra que você chegou para somar.`;
+ if(s===topQ||s===topApp)return `Parabéns, ${s.short}! Suas ${s.vm} vendas vieram com qualidade de referência: cliente bem cadastrado e com app no celular. É assim que se constrói carteira que fica.`;
+ return `Parabéns, ${s.short}! Você foi ${pos}º no volume do time com ${s.vm} vendas e fez parte do mês em que a unidade bateu as três metas.`;
+}
+
+/* picker */
+$('#pick').innerHTML=ranked.map(s=>{const st=s.vm>=100;return `<div class="sel ${st?'star':''}" data-n="${s.short}"><span class="tap">ABRIR</span><div class="av">${s.short[0]}</div><div class="nm">${s.short}</div><div class="vv">${s.vm} vendas${s.newbie?' · novo no time':''}</div><div style="margin-top:6px">${s.ferias?'<span class="pill na">Férias na Q2</span>':`<span class="pill ${s.el2?'ok':'no'}">${s.el2?'Elegível Q2':'Não elegível Q2'}</span>`}</div><div class="mini"><i style="width:${Math.min(s.vm,100)}%"></i></div></div>`}).join('');
+document.querySelectorAll('.sel').forEach(e=>e.onclick=()=>openSeller(e.dataset.n));
+
+function openSeller(n){const s=S.find(x=>x.short===n);const st=s.vm>=100||s===topV;const a=achievements(s);const m=s.mes;
+ $('#md').innerHTML=`<div class="mh ${st?'star':''}"><button class="close" onclick="closeM()">×</button><div class="av">${s.short[0]}</div><h3>PARABÉNS, ${s.short.toUpperCase()}!</h3><div class="congr">${s.full}</div></div>
+ <div class="mb"><div class="msg">${message(s)}</div>
+ <div class="ach">${a.map((x,i)=>`<span style="animation-delay:${.15*i+.3}s">${x}</span>`).join('')}</div>
+ <div class="mstats"><div><b>${s.vm}</b><small>vendas</small></div><div><b>${pct(m.app)}</b><small>APP</small></div><div><b>${pct(m.pl)}</b><small>PL ativa</small></div><div><b>${pct(m.qyc)}</b><small>QYC</small></div>
+ <div><b>${s.ref}</b><small>Refuturiza</small></div><div><b>${s.q1?(s.el1?'Sim':'Não'):'-'}</b><small>Elegível Q1</small></div><div><b>${s.q2?(s.el2?'Sim':'Não'):'-'}</b><small>Elegível Q2</small></div><div><b>${s.cb?'Sim':'Não'}</b><small>Cashback</small></div></div>
+ ${qTable(s)}<div class="next"><b>Próximo passo.</b> ${nextStep(s)}</div>
+ <button class="btn" onclick="goCart('${s.short}')">Ver minha carteira pendente</button><button class="btn ghost" onclick="closeM()">Fechar</button></div>`;
+ $('#ov').classList.add('show');burst(st?260:170,st);
+}
+function qTable(s){const row=(lb,q,el,fer)=>!q?`<tr><td>${lb}</td><td colspan="3" class="nd">${fer?'Férias':'Não participou'}</td></tr>`:`<tr><td>${lb}</td><td class="${q.app>=75?'okc':'noc'}">${pct(q.app)}</td><td class="${q.pl>=50?'okc':'noc'}">${pct(q.pl)}</td><td><span class="pill ${el?'ok':'no'}">${el?'ELEGÍVEL':'NÃO ELEGÍVEL'}</span></td></tr>`;
+ return `<table class="qt"><tr><th>Quinzena</th><th>APP (mín. 75%)</th><th>PL (mín. 50%)</th><th>Status</th></tr>${row('1ª',s.q1,s.el1,false)}${row('2ª',s.q2,s.el2,s.ferias)}</table>`}
+function closeM(){$('#ov').classList.remove('show')}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeM()};
+function goCart(n){closeM();$('#fSel').value=n;renderCart();$('#carteiraSec').scrollIntoView({behavior:'smooth'})}
+
+/* ranking */
+function bonusCheck(s){const tim='?';return [
+ ['100 vendas',s.vm>=100],['APP/PL Q1 e Q2',s.el1===true&&s.el2===true],['QYC ≥ 75%',s.mes&&s.mes.qyc>=75],['Cashback',s.cb],['Refuturiza 3+3',s.ref1>=3&&s.ref2>=3],['TIM individual',null]]}
+$('#rank').innerHTML=ranked.map((s,i)=>{const w=Math.min(s.vm,100);return `<div class="rk ${i==0?'t1':''}"><div class="pos">${i+1}</div><div class="info"><b>${s.full}</b><div class="tr"><i class="${s.vm>=100?'over':''}" data-w="${w}"></i></div></div><div class="num">${s.vm}</div></div>`}).join('');
+const club=ranked.filter(s=>s.vm>=100);
+$('#bonus').innerHTML='<b style="color:var(--g1)">Checklist de quem passou de 100 vendas</b>'+club.map(s=>{const c=bonusCheck(s);return `<div style="margin-top:14px"><b>${s.short}</b> · ${s.vm} vendas<div class="chk">${c.map(x=>`<div class="${x[1]===null?'q':x[1]?'y':'n'}">${x[0]}<br>${x[1]===null?'a confirmar':x[1]?'OK':'Pendente'}</div>`).join('')}</div></div>`}).join('')+'<p class="sub" style="margin-top:12px;margin-bottom:0">TIM Controle individual não veio por vendedor (unidade fechou com '+DATA.tim.tot+'). O relatório de cashback mostra só a faixa "≥ R$ 3,00", então o mínimo de R$ 10,00 precisa ser conferido.</p>';
+
+/* cards */
+function bar(lbl,v,meta,col){return `<div class="r"><span>${lbl}</span><b>${pct(v)}</b></div><div class="tr"><i style="width:${Math.min(v||0,100)}%;background:${col}"></i><em style="left:${meta}%"></em></div>`}
+function renderCards(q){
+ $('#cards').innerHTML=ranked.map(s=>{const d=s[q];
+  if(!d)return `<div class="sc na"><h3>${s.short}<span class="pill na">${q==='q1'?'Entrou na Q2':s.ferias?'Férias':'Sem vendas'}</span></h3><p class="sub" style="margin-top:8px">${q==='q1'?'Não participa da 1ª quinzena.':s.ferias?'De férias na 2ª quinzena.':'Nenhuma venda registrada nesta quinzena.'}</p></div>`;
+  const el=d.app>=75&&d.pl>=50;
+  const c=v=>v>=0?'var(--g2)':'';
+  return `<div class="sc ${el?'':'no'}"><h3>${s.short} <span class="pill ${el?'ok':'no'}">${el?'ELEGÍVEL':'NÃO ELEGÍVEL'}</span></h3>
+  <div class="sub" style="margin:2px 0 0">${d.v} vendas</div>
+  <div class="met">${bar('APP',d.app,75,d.app>=75?'var(--g2)':'var(--red)')}${bar('PL ativa',d.pl,50,d.pl>=50?'var(--g2)':'var(--red)')}${bar('QYC',d.qyc,75,d.qyc>=75?'var(--g2)':'var(--gold)')}</div>
+  <div class="foot"><span class="pill ${s.cb?'ok':'no'}">Cashback ${s.cb?'gerado':'não gerado'}</span><span class="pill ${(q==='q1'?s.ref1:q==='q2'?s.ref2:s.ref)>=(q==='mes'?6:3)?'ok':'gd'}">Refuturiza ${q==='q1'?s.ref1:q==='q2'?s.ref2:s.ref}</span><span class="pill na">${s.pend.filter(c=>q==='mes'||c.q==(q==='q1'?1:2)).length} pendentes</span></div></div>`}).join('');
+}
+document.querySelectorAll('#qtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#qtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderCards(b.dataset.q)});
+renderCards('mes');
+
+/* alerts */
+const al=[];
+S.forEach(s=>{
+ if(s.q2&&!s.el2)al.push(['r',s.short+': fora da elegibilidade na Q2',`APP ${pct(s.q2.app)} (mín. 75%) e PL ${pct(s.q2.pl)} (mín. 50%) na 2ª quinzena. ${s.pend.filter(c=>c.q==2).length} clientes pendentes.`]);
+ if(s.mes&&s.mes.qyc<75)al.push(['r',s.short+': QYC abaixo da meta',`Qualidade cadastral de ${pct(s.mes.qyc)} no mês (meta 75%).`]);
+ if(!s.cb)al.push(['y',s.short+': sem cashback no mês','Não gerou movimentação de cashback em novembro.']);
+ if((s.q1&&s.ref1<3)||(s.q2&&s.ref2<3))al.push(['y',s.short+': Refuturiza abaixo de 3',`Q1: ${s.q1?s.ref1:'-'} · Q2: ${s.q2?s.ref2:'-'}.`]);
+ if(!s.q2&&s.q1&&!s.ferias)al.push(['y',s.short+': sem vendas na 2ª quinzena','Nenhuma venda registrada de 16 a 30/11.']);
+});
+al.push(['g','Unidade: três metas batidas',`Vendas ${U.v}/${META}, Refuturiza ${DATA.ref.tot}/${DATA.ref.meta} e TIM Controle ${DATA.tim.tot}/${DATA.tim.meta}.`]);
+al.push(['g',topRef.short+': destaque em Refuturiza',`${topRef.ref} ativações no mês, maior número do time.`]);
+al.push(['r','Unidade: QYC geral em '+pct(U.qyc),'O QYC da unidade inclui site e canais digitais. O time de vendas está acima disso.']);
+S.filter(s=>s.ferias&&s.el1).forEach(s=>al.push(['g',s.short+': elegível na quinzena trabalhada',`APP ${pct(s.q1.app)} e PL ${pct(s.q1.pl)} na 1ª quinzena. Férias na 2ª.`]));
+const ord={r:0,y:1,g:2};al.sort((a,b)=>ord[a[0]]-ord[b[0]]);
+$('#alerts').innerHTML=al.map(a=>`<div class="al"><span class="dot ${a[0]}"></span><div><b>${a[1]}</b><p>${a[2]}</p></div></div>`).join('');
+
+/* refuturiza table */
+const b3=(v,has)=>!has?'<span class="nd">-</span>':`<span class="pill ${v>=3?'ok':'no'}">${v}</span>`;
+$('#reftb').innerHTML='<tr><th>Vendedor</th><th>Q1</th><th>Q2</th><th>Total</th></tr>'+[...S].sort((a,b)=>b.ref-a.ref).map(s=>`<tr><td>${s.short}</td><td>${b3(s.ref1,!!s.q1)}</td><td>${b3(s.ref2,!!s.q2)}</td><td><b>${s.ref}</b></td></tr>`).join('')+
+`<tr><td>Outros (fora do time)</td><td colspan="2"></td><td>${DATA.ref.outros}</td></tr><tr><td style="color:var(--g1)">Unidade</td><td>${DATA.ref.q1}</td><td>${DATA.ref.q2}</td><td><b style="color:var(--g1)">${DATA.ref.tot} / ${DATA.ref.meta}</b></td></tr>
+<tr><td style="color:var(--g1)">TIM Controle (unidade)</td><td colspan="2" class="nd">sem quebra por vendedor</td><td><b style="color:var(--g1)">${DATA.tim.tot} / ${DATA.tim.meta}</b></td></tr>`;
+
+/* comparativo */
+function dl(a,b,suf){if(a==null||b==null)return '<span class="nd">-</span>';const d=+(b-a).toFixed(1);return `<span class="${d>=0?'up':'dn'}">${d>=0?'▲ +':'▼ '}${d.toLocaleString('pt-BR')}${suf}</span>`}
+let ch='<tr><th rowspan="2">Vendedor</th><th colspan="3">Vendas</th><th colspan="3">% APP</th><th colspan="3">% PL</th><th colspan="3">% QYC</th><th rowspan="2">Mês</th></tr><tr>'+'<th>Q1</th><th>Q2</th><th>Δ</th>'.repeat(4)+'</tr>';
+ranked.forEach(s=>{const a=s.q1,b=s.q2;const g=(o,k)=>o?(k==='v'?o.v:pct(o[k])):(s.ferias&&o===b?'<span class="nd">férias</span>':'<span class="nd">-</span>');
+ ch+=`<tr><td>${s.short}</td>`+['v','app','pl','qyc'].map(k=>`<td>${g(a,k)}</td><td>${g(b,k)}</td><td>${dl(a&&a[k],b&&b[k],k==='v'?'':' p.p.')}</td>`).join('')+`<td><b>${s.vm}</b></td></tr>`});
+const tq1=S.reduce((x,s)=>x+(s.q1?s.q1.v:0),0),tq2=S.reduce((x,s)=>x+(s.q2?s.q2.v:0),0);
+ch+=`<tr><td style="color:var(--g1)">Time</td><td><b>${tq1}</b></td><td><b>${tq2}</b></td><td>${dl(tq1,tq2,'')}</td><td colspan="9"></td><td><b style="color:var(--g1)">${tq1+tq2}</b></td></tr>`;
+$('#comp').innerHTML=ch;
+const st=document.createElement('style');st.textContent='#comp th{font-size:12px;padding:6px 5px;border-radius:0!important}#comp td{font-size:13px;padding:7px 5px;white-space:nowrap}';document.head.appendChild(st);
+
+/* carteira */
+$('#fSel').innerHTML='<option value="">Todos os vendedores</option>'+ranked.map(s=>`<option>${s.short}</option>`).join('');
+const prio=c=>!c.app&&!c.pl?1:!c.app?2:3;
+function renderCart(){const fs=$('#fSel').value,fq=+$('#fQ').value,fp=+$('#fP').value,q=$('#fS').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ let h='<tr><th>Cliente</th><th>Venda</th><th>Telefone</th><th>Pendente</th><th>QYC</th><th></th></tr>';let tot=0;
+ ranked.filter(s=>!fs||s.short===fs).forEach(s=>{const L=s.pend.filter(c=>(!fq||c.q===fq)&&(!fp||prio(c)===fp)&&(!q||c.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  if(!L.length)return;tot+=L.length;
+  const n1=L.filter(c=>prio(c)===1).length;
+  h+=`<tr class="grp"><td colspan="6">${s.full} · ${L.length} cliente${L.length>1?'s':''} (${n1} com APP + PL)</td></tr>`;
+  L.forEach(c=>{const p=prio(c);const d=c.tel.replace(/\D/g,'');
+   h+=`<tr><td><i class="sq prio${p}" style="margin-right:6px"></i>${c.nome}</td><td>${c.data}</td><td>${c.tel}</td><td>${p===1?'APP + PL':p===2?'APP':'PL'}</td><td>${c.qyc}%</td><td>${d?`<a class="wa" target="_blank" href="https://wa.me/55${d}">WhatsApp</a>`:''}</td></tr>`})});
+ if(!tot)h+='<tr><td colspan="6" style="text-align:center;padding:30px">Nenhum cliente pendente com esses filtros.</td></tr>';
+ $('#cart').innerHTML=h;}
+['#fSel','#fQ','#fP'].forEach(i=>$(i).onchange=renderCart);$('#fS').oninput=renderCart;renderCart();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* confetti */
+const cv=$('#cf'),cx=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(n,gold){const cols=gold?['#C8972B','#ffd978','#fff3c4','#00A078','#ffffff']:['#007A5A','#00A078','#7CFFCB','#C8972B','#ffffff'];
+ for(let i=0;i<n;i++){const side=i%2?1:-1;P.push({x:innerWidth/2+side*innerWidth*.15*Math.random(),y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*16-6,r:Math.random()*7+4,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4,life:0})}
+ if(P.length===n)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.life/170);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+ P=P.filter(p=>p.y<cv.height+40&&p.life<170);if(P.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+setTimeout(()=>burst(220,true),900);
+</script>
+</body>
+</html>
